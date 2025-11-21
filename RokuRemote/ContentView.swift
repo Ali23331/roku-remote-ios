@@ -5,7 +5,7 @@ struct ContentView: View {
     @State var selected: RokuDevice?
     @State var showManualEntry = false
     @State var showKeyboard = false
-    @State var manualIP = ""
+    @State var manualIP = "10.0.0.12"
     @State var keyboardText = ""
 
     var body: some View {
@@ -77,7 +77,7 @@ struct ContentView: View {
 
             // Power Button
             HStack {
-                remoteButton("Power", "PowerOn", device)
+                remoteButton("Power", "Power", device)
                     .foregroundColor(.red)
             }
             
@@ -97,6 +97,20 @@ struct ContentView: View {
                 .background(Color.blue)
                 .foregroundColor(.white)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+            
+            // App Shortcuts
+            HStack {
+                appButton("YouTube", "📺", device, appId: "837")
+                appButton("Netflix", "🎬", device, appId: "12")
+                appButton("Prime", "📦", device, appId: "13")
+            }
+            
+            // Playback Controls
+            HStack {
+                remoteButton("⏪", "Rev", device)
+                remoteButton("⏯️", "Play", device)
+                remoteButton("⏩", "Fwd", device)
             }
 
             HStack {
@@ -147,6 +161,23 @@ struct ContentView: View {
                 .frame(width: 100, height: 60)
                 .background(Color(.systemGray5))
                 .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+    }
+    
+    // MARK: - App launcher button
+    func appButton(_ label: String, _ emoji: String, _ device: RokuDevice, appId: String) -> some View {
+        Button(action: {
+            CommandSender.launchApp(on: device.host, appId: appId)
+        }) {
+            VStack(spacing: 4) {
+                Text(emoji)
+                    .font(.title2)
+                Text(label)
+                    .font(.caption)
+            }
+            .frame(width: 100, height: 60)
+            .background(Color.purple.opacity(0.2))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }
 }
